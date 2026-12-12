@@ -1,0 +1,127 @@
+* { box-sizing:border-box }
+ [hidden] { display:none!important }
+body { margin:0; color:#e9e2cf; background:#0d0e13; font:17px/1.4 Georgia,serif; overflow:hidden; --gold:#e3b54a; --line:#5b4935; color-scheme:dark }
+main,section { position:absolute; inset:0; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+#land { position:absolute; width:100%; height:100%; image-rendering:pixelated }
+#title { display:flex; align-items:center; flex-direction:column; justify-content:center; gap:7vh; background:radial-gradient(ellipse 35% 60% at center,#19091244,transparent),linear-gradient(#09081844,transparent 50%,#05051077) }
+.brand { text-align:center; color:#ffd177; filter:drop-shadow(0 3px 2px #200912); margin-top:-5vh }
+#crest { display:block; width:min(47vw,44vh); margin:auto auto -1vh; filter:drop-shadow(0 0 11px #ff801866) }
+h1 { font: bold small-caps min(15vw,17vh)/1 Georgia; margin:0; letter-spacing:-.045em; background:linear-gradient(#fffbd4 10%,#ffdb7f 42%,#f7ae41 68%,#9d491a 91%); background-clip:text; color:transparent; -webkit-text-stroke:1px #ffdc92; filter:drop-shadow(0 3px #71270d) drop-shadow(0 4px #1f0d12) drop-shadow(0 0 20px #ed551966) }
+.subtitle { text-transform:uppercase; letter-spacing:.29em; font-size:min(3.35vw,2.8vh); display:flex; align-items:center; justify-content:center; gap:1em; margin-top:1.6vh; color:#ffedba; text-shadow:0 2px 4px #000,0 0 12px #320e00; font-weight:bold }
+.subtitle:before,.subtitle:after,footer:before,footer:after { content:''; width:12%; height:1px; background:linear-gradient(90deg,transparent,#ffcd71) }
+.subtitle:after,footer:after { transform:rotate(180deg) }
+footer { position:absolute; bottom:4%; display:flex; width:100%; align-items:center; justify-content:center; gap:10px; font-size:12px; color:#e8b575 }
+footer:before,footer:after { width:70px }
+nav { width:min(78vw,330px,46vh); display:grid; gap:1.35vh }
+button,input,select { font:inherit; padding:.47em .82em; border:1px solid #786040; border-radius:3px; background:linear-gradient(#30303a,#191b24); color:#ffe1a0; cursor:pointer; touch-action:manipulation }
+button.primary { background:linear-gradient(#bc4727,#812415); border-color:#f39553; color:#fff4ce }
+button:disabled { cursor:default; color:#959198; border-color:#45434b; background:#171821 }
+button:hover:not(:disabled),button:focus-visible,.selected { border-color:#ffcc69!important; box-shadow:inset 0 0 18px #ffac352b,0 0 9px #f73a172e; filter:brightness(1.2) }
+button svg { height:1.15em; width:1.15em; vertical-align:-.21em; margin-right:.45em }
+nav button { padding:0 .65em; position:relative; font-size:clamp(16px,2.7vh,24px); height:clamp(39px,7vh,62px); letter-spacing:.045em; background:linear-gradient(#24202a,#100f19); box-shadow:inset 0 0 0 3px #0f0c14,inset 0 0 0 4px #be884877,0 4px 10px #07040acc; border-radius:1px; border-color:#c49457 }
+nav button.primary { background:linear-gradient(#cf5025,#8b2012); border-color:#ffcb73; box-shadow:inset 0 0 0 3px #6d1f0e,inset 0 0 0 4px #ffad57,0 0 20px #ff511754 }
+nav button:disabled { background:linear-gradient(#201c27,#13121c); color:#97888a; border-color:#6f5650 }
+nav button:before,nav button:after { content:'◆'; position:absolute; left:6%; top:50%; transform:translateY(-50%); font-size:.46em }
+nav button:after { left:auto; right:6% }
+nav button svg { margin-right:.7em }
+small,.muted,#cmdhint { color:#afa99f; font-size:.86em }
+nav small { font-size:.54em; letter-spacing:.035em; display:block; line-height:1.15 }
+h2,h3,h4,b,strong,.gold,.round { color:var(--gold) }
+h2,h3,h4,p { margin:.45em 0 }
+h2 { font-variant:small-caps; letter-spacing:.04em }
+h2 { text-align:center }
+section:not(#game),.dialog { background:#090911da; display:grid; place-items:center; padding:2vmin }
+.panel { width:min(1120px,100%); background:linear-gradient(125deg,#21212c,#12131c); max-height:96dvh; display:flex; flex-direction:column; overflow:hidden; min-width:0; border:1px solid #967040; box-shadow:0 10px 60px #000b; padding:0 1em }
+.dialog { position:fixed; inset:0; z-index:5 }
+.dialog .panel { width:min(820px,100%) }
+.body { overflow:auto; padding:.5em 0; overscroll-behavior:contain; scrollbar-color:#776047 #171720 }
+.row,.actions,.tabs,header,#cmdbar { display:flex; gap:.42em; align-items:center; flex-wrap:wrap }
+.actions,.tabs { flex-shrink:0; max-height:38dvh; overflow:auto; justify-content:center; padding:.6em 0; border-top:1px solid var(--line) }
+.tabs { border-bottom:1px solid var(--line) }
+.cols,.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6em }
+.card { background:#171922; border:1px solid #46424a; padding:.7em; text-align:left; color:inherit; overflow-wrap:anywhere }
+.card:hover { background:#1f222d }
+.card.selected { background:#32271f }
+.card+.card:not(.cards *) { margin-top:.4em }
+.push { margin-left:auto }
+.good { color:#87ca93 }
+.bad { color:#ed8574 }
+.magic { color:#bcabf3 }
+.portrait { width:64px; height:76px; background:radial-gradient(#414151,#11111b); border:1px solid #705433 }
+.row>div { flex:1; min-width:120px }
+.shophead { position:sticky; top:-.5em; padding:.5em 0; background:#1a1b26; border-bottom:1px solid var(--line); z-index:1 }
+.shophead .row+.row { margin-top:5px }
+.statusline { line-height:1.2; margin-top:4px }
+.statusline span { display:inline-block; margin-right:.4em }
+.body .choices { display:grid; gap:6px; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)) }
+.choices button { text-align:left }
+.body>h3:first-child { margin-top:0 }
+.dialog .panel>h2 { flex-shrink:0 }
+#party button .row>div { overflow-wrap:anywhere }
+#hud b { overflow-wrap:anywhere }
+nav small { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+#game:has(#combatCanvas:not([hidden])) { grid-template-columns:1fr 0 }
+#game:has(#combatCanvas:not([hidden])) #log,#game:has(#combatCanvas:not([hidden])) #controls { grid-column:1/-1 }
+hr { border:0; border-top:1px solid var(--line) }
+#game { display:grid; grid-template:'hud hud' auto 'view view' 1fr 'ctrl mini' auto 'log mini' 16vh / 1fr min(25vw,28vh); gap:3px }
+header { grid-area:hud; padding:5px 10px; background:#171922 }
+#viewport { grid-area:view; position:relative; min-height:0; min-width:0; container-type:size }
+#stage,#stage canvas { width:100%; height:100%; position:absolute; object-fit:contain; touch-action:none }
+#stage canvas:not(#combatCanvas) { object-fit:fill }
+#party { position:absolute; top:55px; left:0; bottom:0; z-index:3; width:min(100%,355px); padding:8px; background:#11121bf7; overflow:auto }
+#party button { width:100%; font-size:.89em }
+.bar { height:5px; background:#492126 }
+.bar div { background:#67bc86; height:100% }
+#controls { grid-area:ctrl }
+#cmdhint { padding:0 .6em }
+#cmdbar button,header button { padding:.46em; font-size:.94em }
+#log { grid-area:log; background:#171922; overflow:auto; padding:4px 10px }
+#minimap { grid-area:mini; width:100%; height:100%; min-height:0; object-fit:contain; cursor:pointer; background:#161721 }
+#pads { position:absolute; bottom:5%; left:2%; right:2%; pointer-events:none }
+.pad { display:grid; grid-template-columns:repeat(3,1fr); float:right; pointer-events:auto; opacity:.82 }
+.pad.left { float:left }
+.pad button { touch-action:none; width:clamp(36px,10cqmin,65px); aspect-ratio:1; padding:0; font-size:1.35em; user-select:none }
+.padSwitch { position:absolute; right:0; bottom:75cqh; pointer-events:auto; opacity:.76 }
+#atlas { width:100%; max-height:61vh; object-fit:contain }
+input,select,option { background-color:#191922; max-width:100% }
+summary { cursor:pointer; color:var(--gold) }
+
+@media(max-width:900px) {
+.cards,.cols { grid-template-columns:1fr }
+body { font-size:15px }
+ }
+
+@media(max-width:700px) {
+.detail { display:none }
+header { padding:3px; gap:4px }
+#cmdbar { gap:3px }
+ }
+
+@media(max-width:560px) {
+#game { grid-template:'hud hud' auto 'view view' 1fr 'ctrl ctrl' auto 'log mini' 21vh / 1fr 40vw }
+#cmdbar button { flex:auto }
+#title { gap:10vh }
+.subtitle { font-size:3.1vw; white-space:nowrap; letter-spacing:.2em }
+.panel { padding:0 .5em }
+.tabs button { font-size:.85em }
+.portrait { width:45px; height:55px }
+.brand { margin-top:-10vh }
+ }
+
+@media(max-height:520px) and (orientation:landscape) {
+#game { grid-template:'hud hud' auto 'view ctrl' auto 'view log' 1fr/1fr 248px }
+#cmdhint,#minimap,footer { display:none }
+#title { gap:3vh }
+.brand { margin:0 }
+nav { width:230px }
+nav button { height:9vh; min-height:29px; padding:0 }
+body { font-size:14px }
+#cmdbar { gap:2px }
+#cmdbar button { padding:5px }
+#game:has(#combatCanvas:not([hidden])) { grid-template-columns:1fr 248px }
+#game:has(#combatCanvas:not([hidden])) #log,#game:has(#combatCanvas:not([hidden])) #controls { grid-column:2 }
+.panel>h2 { margin:4px }
+.actions,.tabs { padding:4px 0 }
+.shophead { position:static }
+ }
+

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Emberfall · The Emberwild Saga</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <canvas id="land" aria-hidden="true"></canvas>
+  <main id="title">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 300 90" fill="none" stroke="currentColor" id="crest"><path d="M0 56H95l12 -5 12 5-12 5-12-5M300 56H205l-12 -5-12 5 12 5 12-5M60 60h32m116 0h32M113 45a39 39 0 0 1 74 0M120 44a32 32 0 0 1 60 0M125 61l25 23 25-23M132 61l18 17 18-17"/><path fill="#ffb236" stroke="#ffe586" d="M150 0l5 17-2 34 21-4 6 6-21 2-9 15-9-15-21-2 6-6 21 4-2-34Z"/><path stroke="#8c3c19" d="M150 9v42"/><path fill="#bc3d12" d="M150 48l5 6-5 8-5-8Z"/><path d="M138 41q-11-12 1-20-4 10 4 13l-1 12-10-4-5-10zM162 41q11-12-1-20 4 10-4 13l1 12 10-4 5-10z" fill="#ff8625"/></svg>
+      <h1>Emberfall</h1>
+      <div class="subtitle">The Emberwild Saga</div>
+    </div>
+    <nav id="start" aria-label="Title menu"></nav>
+    <footer aria-hidden="true">◆</footer>
+  </main>
+  <section id="campaign" hidden></section>
+  <section id="assembly" hidden></section>
+  <section id="game" hidden>
+    <header id="hud"></header>
+    <div id="viewport">
+      <div id="stage">
+        <canvas id="view3d" aria-label="First-person view"></canvas>
+        <canvas hidden id="overCanvas" aria-label="Wilderness"></canvas>
+        <canvas hidden id="combatCanvas" aria-label="Battlefield" width="1000" height="570"></canvas>
+      </div>
+      <div id="pads"></div>
+    </div>
+    <aside id="party" hidden></aside>
+    <div id="controls">
+      <div id="cmdbar"></div>
+      <div id="cmdhint"></div>
+    </div>
+    <div id="log" role="log"></div>
+    <canvas id="minimap" aria-label="Open map" width="500" height="420"></canvas>
+  </section>
+  <div id="dialogs"></div>
+  <script src="js/rules.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/monsters.js"></script>
+  <script src="js/wilds.js"></script>
+  <script src="js/treasure.js"></script>
+  <script src="js/adventures.js"></script>
+  <script src="js/figures.js"></script>
+  <script src="js/view3d.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/overland.js"></script>
+  <script src="js/campaign.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/bestiary.js"></script>
+  <script src="js/navpad.js"></script>
+  <script src="js/watch.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
